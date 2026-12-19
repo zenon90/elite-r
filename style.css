@@ -1,61 +1,77 @@
 :root {
   --bg-dark: #06040a;
-  --bg-card: rgba(18, 12, 28, 0.9);
-  --bg-glass: rgba(12, 8, 20, 0.85);
+  --bg-card: rgba(18, 12, 28, 0.88);
+  --bg-glass: rgba(12, 8, 20, 0.82);
   --gold-primary: #ffd700;
   --gold-dark: #b8860b;
-  --gold-glow: 0 0 12px rgba(255, 215, 0, 0.6);
+  --gold-glow: 0 0 12px rgba(255, 215, 0, 0.5);
   --purple-neon: #b026ff;
   --purple-light: #e08aff;
   --purple-deep: #240b36;
-  --purple-glow: 0 0 15px rgba(176, 38, 255, 0.65);
+  --purple-glow: 0 0 15px rgba(176, 38, 255, 0.6);
   --text-main: #f5f0ff;
   --text-muted: #a99bbd;
-  --border-gold: 1px solid rgba(255, 215, 0, 0.45);
-  --border-purple: 1px solid rgba(176, 38, 255, 0.5);
+  --border-gold: 1px solid rgba(255, 215, 0, 0.35);
+  --border-purple: 1px solid rgba(176, 38, 255, 0.45);
 }
 
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  font-family: Tahoma, Arial, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: Tahoma, Arial, "Segoe UI", sans-serif;
   -webkit-tap-highlight-color: transparent;
 }
 
 body {
-  background: radial-gradient(circle at top, #1a0b2e 0%, var(--bg-dark) 75%);
+  background: radial-gradient(circle at top, #1a0b2e 0%, var(--bg-dark) 70%);
   color: var(--text-main);
   min-height: 100vh;
   display: flex;
   flex-direction: column;
   direction: rtl;
   overflow-x: hidden;
+  position: relative;
 }
 
-/* أنيميشن التحميل: كرتان ذهبية وبنفسجية تدوران على مسار علامة اللانهاية */
-.infinity-loader-box {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 28px;
-  width: 100%;
+/* خلفية نجوم وهلال رمضاني بالنيون الذهبي */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.55;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='360' height='360' viewBox='0 0 360 360'><defs><filter id='g' x='-30%' y='-30%' width='160%' height='160%'><feGaussianBlur stdDeviation='2' result='b'/><feMerge><feMergeNode in='b'/><feMergeNode in='SourceGraphic'/></feMerge></filter></defs><g filter='url(%23g)' fill='none' stroke='%23ffd700' stroke-width='1.3'><path d='M55 32 A16 16 0 1 0 72 52 A12 12 0 1 1 55 32 Z'/><polygon points='140,25 142,31 148,31 143,35 145,41 140,37 135,41 137,35 132,31 138,31'/><polygon points='280,65 282,70 287,70 283,73 284,78 280,75 276,78 277,73 273,70 278,70'/><path d='M235 190 A18 18 0 1 0 255 212 A13 13 0 1 1 235 190 Z'/><polygon points='75,230 77,236 83,236 78,240 80,246 75,242 70,246 72,240 67,236 73,236'/><polygon points='315,295 317,300 322,300 318,303 319,308 315,305 311,308 312,303 308,300 313,300'/><circle cx='185' cy='115' r='1.5' fill='%23ffd700'/><circle cx='35' cy='145' r='1.5' fill='%23ffd700'/><circle cx='160' cy='310' r='1.5' fill='%23ffd700'/><circle cx='325' cy='175' r='1.5' fill='%23ffd700'/></g></svg>");
+  background-size: 360px 360px;
+  animation: ramadanTwinkle 7s ease-in-out infinite alternate;
 }
 
-.infinity-svg {
-  width: 110px;
-  height: 56px;
-  overflow: visible;
+@keyframes ramadanTwinkle {
+  0% { opacity: 0.35; }
+  100% { opacity: 0.68; }
 }
 
-.orb-gold {
-  fill: #ffd700;
-  filter: drop-shadow(0 0 8px #ffd700) drop-shadow(0 0 14px #ffd700);
+/* حبل زينة وفوانيس رمضان النيون الذهبية المتدلية أسفل الشريط العلوي */
+body::after {
+  content: "";
+  position: fixed;
+  top: 66px;
+  left: 0;
+  right: 0;
+  height: 78px;
+  pointer-events: none;
+  z-index: 999;
+  background-repeat: repeat-x;
+  background-position: top center;
+  background-size: 340px 78px;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='340' height='78' viewBox='0 0 340 78'><defs><filter id='neonGold' x='-40%' y='-40%' width='180%' height='180%'><feGaussianBlur stdDeviation='2.4' result='blur'/><feMerge><feMergeNode in='blur'/><feMergeNode in='SourceGraphic'/></feMerge></filter></defs><g filter='url(%23neonGold)' fill='none' stroke='%23ffd700' stroke-linecap='round' stroke-linejoin='round'><path d='M0 2 Q85 26 170 4 Q255 26 340 2' stroke-width='1.5'/><polygon points='45,12 49,19 41,19' stroke-width='1.2'/><polygon points='130,11 134,18 126,18' stroke-width='1.2'/><polygon points='215,11 219,18 211,18' stroke-width='1.2'/><polygon points='300,12 304,19 296,19' stroke-width='1.2'/><line x1='85' y1='14' x2='85' y2='24' stroke-width='1.4'/><circle cx='85' cy='26' r='2' stroke-width='1.3'/><path d='M79 28 L91 28 L94 34 L91 52 L79 52 L76 34 Z' stroke-width='1.5'/><path d='M81 52 L89 52 L85 59 Z' stroke-width='1.3'/><circle cx='85' cy='41' r='2.5' fill='%23ffd700'/><line x1='170' y1='4' x2='170' y2='18' stroke-width='1.4'/><path d='M168 20 A11 11 0 1 0 180 34 A8.5 8.5 0 1 1 168 20 Z' stroke-width='1.5'/><polygon points='177,22 178.5,25 181.5,25 179,27 180,30 177,28 174,30 175,27 172.5,25 175.5,25' stroke-width='1.1'/><line x1='255' y1='14' x2='255' y2='24' stroke-width='1.4'/><circle cx='255' cy='26' r='2' stroke-width='1.3'/><path d='M249 28 L261 28 L264 34 L261 52 L249 52 L246 34 Z' stroke-width='1.5'/><path d='M251 52 L259 52 L255 59 Z' stroke-width='1.3'/><circle cx='255' cy='41' r='2.5' fill='%23ffd700'/></g></svg>");
+  animation: lanternSway 4.5s ease-in-out infinite alternate;
 }
 
-.orb-purple {
-  fill: #b026ff;
-  filter: drop-shadow(0 0 8px #b026ff) drop-shadow(0 0 14px #e08aff);
+@keyframes lanternSway {
+  0% { transform: translateY(0px); filter: drop-shadow(0 0 6px rgba(255, 215, 0, 0.55)); }
+  100% { transform: translateY(2px); filter: drop-shadow(0 0 12px rgba(255, 215, 0, 0.85)); }
 }
 
 /* الشريط العلوي */
@@ -69,8 +85,8 @@ body {
   padding: 12px 20px;
   background: var(--bg-glass);
   backdrop-filter: blur(14px);
-  border-bottom: var(--border-gold);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.75);
+  border-bottom: 1.5px solid rgba(255, 215, 0, 0.55);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.7), 0 2px 14px rgba(255, 215, 0, 0.2);
   direction: ltr;
 }
 
@@ -84,22 +100,23 @@ body {
   align-items: center;
   justify-content: center;
   box-shadow: var(--gold-glow);
-  transition: 0.3s;
+  transition: 0.2s;
 }
 
 .menu-btn:hover {
   transform: scale(1.05);
-  border-color: var(--purple-light);
+  border-color: var(--gold-primary);
 }
 
 .brand-title {
-  font-size: 1.45rem;
+  font-size: 1.4rem;
   font-weight: bold;
   background: linear-gradient(90deg, var(--gold-primary), #fff6b3, var(--gold-dark));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   text-shadow: var(--gold-glow);
   letter-spacing: 1px;
+  position: relative;
 }
 
 .top-avatar {
@@ -133,7 +150,7 @@ body {
   z-index: 1200;
   padding: 20px 15px;
   overflow-y: auto;
-  transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: 0.25s ease;
   direction: rtl;
 }
 
@@ -146,6 +163,20 @@ body {
   padding-bottom: 15px;
   margin-bottom: 15px;
   border-bottom: var(--border-gold);
+  position: relative;
+}
+
+/* هلال رمضاني ذهبي نيون داخل رأس القائمة الجانبية */
+.sidebar-header::before {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 26px;
+  margin-bottom: 6px;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='26' viewBox='0 0 180 26'><g fill='none' stroke='%23ffd700' stroke-width='1.5' stroke-linecap='round'><path d='M10 4 Q50 16 90 4 Q130 16 170 4'/><polygon points='45,10 47,15 52,15 48,18 49,23 45,20 41,23 42,18 38,15 43,15'/><polygon points='135,10 137,15 142,15 138,18 139,23 135,20 131,23 132,18 128,15 133,15'/></g></svg>");
+  filter: drop-shadow(0 0 6px rgba(255, 215, 0, 0.7));
 }
 
 .nav-item {
@@ -156,15 +187,15 @@ body {
   margin-bottom: 8px;
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 215, 0, 0.15);
+  border: 1px solid transparent;
   color: var(--text-main);
   text-decoration: none;
   font-weight: bold;
-  transition: 0.25s;
+  transition: 0.2s;
 }
 
 .nav-item:hover, .nav-item.active {
-  background: rgba(176, 38, 255, 0.18);
+  background: rgba(255, 215, 0, 0.12);
   border-color: var(--gold-primary);
   box-shadow: var(--gold-glow);
   transform: translateX(-4px);
@@ -175,8 +206,10 @@ body {
   width: 100%;
   max-width: 850px;
   margin: 0 auto;
-  padding: 20px 16px;
+  padding: 58px 16px 24px 16px;
   flex: 1;
+  position: relative;
+  z-index: 1;
 }
 
 .elite-card {
@@ -185,13 +218,14 @@ body {
   border-radius: 18px;
   padding: 20px;
   margin-bottom: 18px;
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.65), inset 0 0 15px rgba(176, 38, 255, 0.12);
-  transition: 0.3s;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.65), inset 0 0 15px rgba(255, 215, 0, 0.08);
+  transition: 0.2s;
+  position: relative;
 }
 
 .elite-card:hover {
-  border-color: var(--purple-light);
-  box-shadow: 0 10px 30px rgba(176, 38, 255, 0.28);
+  border-color: var(--gold-primary);
+  box-shadow: 0 10px 30px rgba(255, 215, 0, 0.22);
 }
 
 .welcome-card {
@@ -199,17 +233,42 @@ body {
   background: linear-gradient(145deg, rgba(36, 11, 54, 0.92), rgba(10, 6, 18, 0.96));
   border: 1.5px solid var(--gold-primary);
   box-shadow: var(--gold-glow), var(--purple-glow);
+  overflow: hidden;
+}
+
+/* فوانيس وزينة رمضانية نيون ذهبية في زوايا بطاقة الترحيب */
+.welcome-card::before,
+.welcome-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 56px;
+  height: 92px;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='56' height='92' viewBox='0 0 56 92'><defs><filter id='fGlow' x='-40%' y='-40%' width='180%' height='180%'><feGaussianBlur stdDeviation='2.2' result='b'/><feMerge><feMergeNode in='b'/><feMergeNode in='SourceGraphic'/></feMerge></filter></defs><g filter='url(%23fGlow)' fill='none' stroke='%23ffd700' stroke-linecap='round' stroke-linejoin='round'><line x1='28' y1='0' x2='28' y2='18' stroke-width='1.6'/><circle cx='28' cy='21' r='3' stroke-width='1.5'/><path d='M18 25 L38 25 L43 34 L38 64 L18 64 L13 34 Z' stroke-width='1.8'/><path d='M22 25 L22 64 M34 25 L34 64' stroke-width='1.1'/><path d='M21 64 L35 64 L28 76 Z' stroke-width='1.6'/><circle cx='28' cy='45' r='4' fill='%23ffd700'/><polygon points='10,12 11.5,15 15,15 12,17 13,20 10,18 7,20 8,17 5,15 8.5,15' stroke-width='1.1'/><polygon points='46,16 47,18.5 50,18.5 47.5,20 48.5,22.5 46,21 43.5,22.5 44.5,20 42,18.5 45,18.5' stroke-width='1'/></g></svg>");
+  animation: lanternSway 3.8s ease-in-out infinite alternate;
+}
+
+.welcome-card::before {
+  right: 12px;
+}
+
+.welcome-card::after {
+  left: 12px;
+  animation-delay: 1.2s;
 }
 
 .welcome-emblem {
-  font-size: 4rem;
+  font-size: 3.8rem;
   color: var(--gold-primary);
   text-shadow: 0 0 25px var(--gold-primary);
   margin-bottom: 5px;
 }
 
 .welcome-title {
-  font-size: 2.2rem;
+  font-size: 2.1rem;
   font-weight: bold;
   color: var(--gold-primary);
   letter-spacing: 3px;
@@ -222,15 +281,16 @@ body {
   font-weight: bold;
 }
 
+/* البطاقات فوق بعضها عمودياً بالكامل */
 .grid-2 {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: 1fr;
   gap: 16px;
 }
 
 .grid-sections {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: 1fr;
   gap: 14px;
   margin-top: 16px;
 }
@@ -241,44 +301,62 @@ body {
   align-items: center;
   justify-content: flex-start;
   text-align: right;
-  padding: 18px 20px;
+  padding: 18px 22px;
   background: linear-gradient(160deg, #190d2b, #0c0714);
   border: var(--border-gold);
   border-radius: 16px;
   text-decoration: none;
   color: var(--text-main);
   font-weight: bold;
-  font-size: 1.1rem;
+  font-size: 1.15rem;
   gap: 16px;
-  transition: 0.3s;
+  transition: 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+
+/* هلال ونجمة ذهبية صغيرة بالنيون في طرف كل بطاقة قسم */
+.section-card::after {
+  content: "";
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 28px;
+  opacity: 0.65;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'><g fill='none' stroke='%23ffd700' stroke-width='1.5' stroke-linecap='round'><path d='M13 5 A9 9 0 1 0 22 17 A7 7 0 1 1 13 5 Z'/><polygon points='20,7 21,9.5 23.5,9.5 21.5,11 22.2,13.5 20,12 17.8,13.5 18.5,11 16.5,9.5 19,9.5' stroke-width='1.1'/></g></svg>");
+  filter: drop-shadow(0 0 5px rgba(255, 215, 0, 0.75));
 }
 
 .section-card:hover {
-  border-color: var(--purple-light);
+  border-color: var(--gold-primary);
   transform: translateY(-3px);
   box-shadow: var(--gold-glow);
 }
 
+/* بطاقات الرتب فوق بعضها */
 .rank-card {
   background: #0e0918;
   border: var(--border-gold);
   border-radius: 16px;
   overflow: hidden;
   cursor: pointer;
-  transition: 0.3s;
+  transition: 0.2s;
   display: flex;
   flex-direction: column;
   width: 100%;
-  padding: 0;
 }
 
 .rank-card:hover {
-  transform: scale(1.01);
+  transform: translateY(-3px);
   box-shadow: var(--gold-glow);
 }
 
 .rank-card-top {
-  height: 230px;
+  height: 220px;
   width: 100%;
   background: #1a0f2e;
   position: relative;
@@ -309,153 +387,133 @@ body {
 
 .rank-bio {
   color: var(--text-muted);
-  font-size: 0.9rem;
-  line-height: 1.5;
+  font-size: 0.92rem;
 }
 
+/* الأيقونات النيونية الذهبية */
 .neon-icon {
   width: 26px;
   height: 26px;
-  filter: drop-shadow(0 0 6px var(--gold-primary));
-  flex-shrink: 0;
+  filter: drop-shadow(0 0 6px rgba(255, 215, 0, 0.8));
 }
 
 .neon-icon-lg {
   width: 34px;
   height: 34px;
-  filter: drop-shadow(0 0 8px var(--gold-primary));
-  flex-shrink: 0;
+  filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.9));
 }
 
+/* الأزرار والحقول */
 .btn-gold {
   background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
   color: #000;
   border: none;
-  padding: 11px 18px;
+  padding: 10px 18px;
   border-radius: 12px;
   font-weight: bold;
   cursor: pointer;
-  transition: 0.25s;
+  transition: 0.2s;
   box-shadow: var(--gold-glow);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  text-decoration: none;
-}
-
-.btn-gold:disabled, .btn-purple:disabled, .btn-danger:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
 }
 
 .btn-purple {
   background: linear-gradient(135deg, var(--purple-neon), #6a0dad);
   color: #fff;
-  border: 1px solid var(--gold-primary);
-  padding: 11px 18px;
+  border: 1px solid var(--purple-light);
+  padding: 10px 18px;
   border-radius: 12px;
   font-weight: bold;
   cursor: pointer;
   box-shadow: var(--purple-glow);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  text-decoration: none;
 }
 
-.btn-danger {
-  background: linear-gradient(135deg, #ff2a55, #990022);
-  color: #fff;
-  border: 1px solid #ff758f;
-  padding: 9px 14px;
-  border-radius: 10px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.elite-input, .elite-select, .elite-textarea {
+.elite-input {
   width: 100%;
   padding: 12px 14px;
-  background: rgba(10, 6, 18, 0.92);
+  background: rgba(10, 6, 18, 0.9);
   border: var(--border-gold);
   border-radius: 12px;
   color: #fff;
   margin-bottom: 12px;
   outline: none;
-  font-size: 0.95rem;
 }
 
-.elite-input:focus, .elite-select:focus, .elite-textarea:focus {
-  border-color: var(--purple-light);
-  box-shadow: 0 0 10px rgba(255, 215, 0, 0.35);
+.elite-input:focus {
+  border-color: var(--gold-primary);
+  box-shadow: var(--gold-glow);
 }
 
-.section-heading {
+/* أنيميشن التحميل: كرتان ذهبية وبنفسجية في مسار علامة اللانهاية ∞ */
+.infinity-loader-box {
   display: flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--gold-primary);
-  font-size: 1.35rem;
-  font-weight: bold;
-  margin-bottom: 15px;
-  text-shadow: var(--gold-glow);
-}
-
-.view-once-protected {
-  user-select: none;
-  -webkit-user-select: none;
-  position: relative;
-  overflow: hidden;
-  border-radius: 12px;
-}
-
-.view-once-watermark {
-  position: absolute;
-  inset: 0;
-  display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: rgba(0, 0, 0, 0.35);
-  color: rgba(255, 215, 0, 0.7);
-  font-weight: bold;
-  pointer-events: none;
-  text-align: center;
-  font-size: 0.95rem;
+  padding: 18px;
+  margin: 0 auto;
 }
 
-/* الأيقونة الطافية بالأسفل */
+.infinity-svg {
+  width: 110px;
+  height: 56px;
+  overflow: visible;
+}
+
+.orb-gold {
+  fill: #ffd700;
+  filter: drop-shadow(0 0 8px #ffd700) drop-shadow(0 0 14px #ffd700);
+}
+
+.orb-purple {
+  fill: #b026ff;
+  filter: drop-shadow(0 0 8px #b026ff) drop-shadow(0 0 14px #e08aff);
+}
+
+/* الأيقونة الطافية بالأسفل لتشغيل/إيقاف الصوت */
 .floating-audio-btn {
   position: fixed;
   bottom: 22px;
-  right: 22px;
-  width: 54px;
-  height: 54px;
+  right: 20px;
+  z-index: 1500;
+  width: 52px;
+  height: 52px;
   border-radius: 50%;
-  background: linear-gradient(145deg, #240b36, #090512);
+  background: radial-gradient(circle, #1f1135 0%, #090512 100%);
   border: 2px solid var(--gold-primary);
-  box-shadow: 0 0 18px rgba(255, 215, 0, 0.75), 0 0 25px rgba(176, 38, 255, 0.6);
+  box-shadow: 0 0 16px rgba(255, 215, 0, 0.7), inset 0 0 10px rgba(255, 215, 0, 0.3);
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  z-index: 1500;
-  transition: 0.3s;
+  transition: 0.25s;
 }
 
 .floating-audio-btn:hover {
   transform: scale(1.1);
 }
 
-/* التذييل الزجاجي والثقب الأسود */
+/* التذييل الزجاجي والثقب الأسود مع زينة رمضان الذهبية */
 .glass-footer {
   margin-top: auto;
   background: var(--bg-glass);
   backdrop-filter: blur(12px);
-  border-top: var(--border-gold);
-  padding: 18px 15px 80px;
+  border-top: 1.5px solid rgba(255, 215, 0, 0.45);
+  padding: 22px 15px 18px 15px;
   text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.glass-footer::before {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 28px;
+  margin-bottom: 8px;
+  background-repeat: repeat-x;
+  background-position: center;
+  background-size: 280px 28px;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='280' height='28' viewBox='0 0 280 28'><defs><filter id='fg' x='-30%' y='-30%' width='160%' height='160%'><feGaussianBlur stdDeviation='1.8' result='b'/><feMerge><feMergeNode in='b'/><feMergeNode in='SourceGraphic'/></feMerge></filter></defs><g filter='url(%23fg)' fill='none' stroke='%23ffd700' stroke-width='1.4' stroke-linecap='round'><path d='M0 4 Q70 18 140 4 Q210 18 280 4'/><path d='M68 11 A7 7 0 1 0 76 20 A5.5 5.5 0 1 1 68 11 Z'/><polygon points='140,6 141.5,10 146,10 142.5,12.5 143.8,17 140,14.5 136.2,17 137.5,12.5 134,10 138.5,10'/><path d='M208 11 A7 7 0 1 0 216 20 A5.5 5.5 0 1 1 208 11 Z'/></g></svg>");
 }
 
 .blackhole-section {
@@ -467,8 +525,8 @@ body {
 }
 
 .blackhole-svg {
-  width: 68px;
-  height: 68px;
+  width: 65px;
+  height: 65px;
   animation: spinHole 12s linear infinite;
 }
 
@@ -512,23 +570,3 @@ body {
 .bubble-18 { border-radius: 15px; border-bottom: 3px solid var(--gold-primary); }
 .bubble-19 { border-radius: 15px; border-top: 3px solid var(--purple-neon); }
 .bubble-20 { border-radius: 2px; border: 1px solid var(--purple-light); }
-
-.table-responsive {
-  overflow-x: auto;
-}
-
-.elite-table {
-  width: 100%;
-  border-collapse: collapse;
-  text-align: center;
-}
-
-.elite-table th, .elite-table td {
-  padding: 12px 10px;
-  border-bottom: 1px solid rgba(255, 215, 0, 0.25);
-}
-
-.elite-table th {
-  color: var(--gold-primary);
-  background: rgba(36, 11, 54, 0.7);
-}
